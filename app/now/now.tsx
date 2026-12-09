@@ -8,7 +8,7 @@ import {
   Session,
   Stages,
   Speaker,
-} from "@/components/service/contentStrapi_static";
+} from "@/components/service/contentStatic";
 import Image from "next/image";
 import { contentfulImageLoader } from "@/util/contentfulImageLoader";
 import { Link } from "@/components/link";

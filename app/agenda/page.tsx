@@ -5,8 +5,8 @@ import { Container } from "@/components/container";
 import { Text } from "@/components/text";
 import { useSession } from "@/hooks/useSession";
 import { Session, Stages, Tracks } from "@/model/session";
-import { fetchSessions } from "@/components/service/contentStrapi_static";
-import { fetchSpeakers } from "@/components/service/contentStrapi";
+import { fetchSessions } from "@/components/service/contentStatic";
+import { fetchSpeakers } from "@/components/service/content";
 
 const AgendaPage = async () => {
   const sessions = await fetchSessions();

@@ -1,7 +1,7 @@
 import { useSession } from "@/hooks/useSession";
 import Now from "@/app/now/now";
-import { fetchSessions } from "@/components/service/contentStrapi_static";
-import { fetchSpeakers } from "@/components/service/contentStrapi";
+import { fetchSessions } from "@/components/service/contentStatic";
+import { fetchSpeakers } from "@/components/service/content";
 
 export default async function NowPage() {
   const sessions = await fetchSessions();

@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { Speaker as SpeakerComponent } from "@/components/speaker";
 import { Text } from "@/components/text";
-import { fetchSpeakers } from "@/components/service/contentStrapi";
+import { fetchSpeakers } from "@/components/service/content";
 
 const SpeakersPage = async () => {
   const speakers = await fetchSpeakers();

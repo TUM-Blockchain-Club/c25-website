@@ -3,7 +3,7 @@ import { Text } from "@/components/text";
 import { Speaker as SpeakerComponent } from "@/components/speaker";
 // import { useSpeaker } from "@/hooks/useSpeaker";
 import { Link } from "@/components/link";
-import { fetchSpeakers } from "@/components/service/contentStrapi";
+import { fetchSpeakers } from "@/components/service/content";
 
 const Speaker = async () => {
   const speakers = await fetchSpeakers();

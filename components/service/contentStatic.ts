@@ -1,4 +1,4 @@
-import axios from "axios";
+import agendaSnapshot from "@/content/cms/agenda25.json";
 
 export interface ImageFormat {
   name: string;
@@ -22,11 +22,11 @@ export interface ProfilePicture {
   width: number;
   height: number;
   formats: {
-    thumbnail: ImageFormat;
-    large: ImageFormat;
-    medium: ImageFormat;
-    small: ImageFormat;
-    [key: string]: ImageFormat;
+    thumbnail?: ImageFormat;
+    large?: ImageFormat;
+    medium?: ImageFormat;
+    small?: ImageFormat;
+    [key: string]: ImageFormat | undefined;
   };
   hash: string;
   ext: string;
@@ -94,37 +94,10 @@ export interface Session {
 }
 
 export const fetchSessions = async (): Promise<Session[]> => {
-  const token = process.env.STRAPI_API_TOKEN;
-  if (!token) {
-    console.warn("STRAPI_API_TOKEN missing; returning empty sessions list");
-    return [];
+  if (!Array.isArray(agendaSnapshot) || agendaSnapshot.length === 0) {
+    throw new Error(
+      'CMS snapshot "content/cms/agenda25.json" is missing or empty. Run scripts/snapshot-cms.mjs to regenerate it.',
+    );
   }
-
-  try {
-    const sessions: Session[] = [];
-    let hasMore = true;
-    let page = 1;
-
-    do {
-      const res = await axios.get(
-        `https://strapi.rbg.tum-blockchain.com/api/agenda-25s?sort=startTime:asc&pagination[page]=${page}&pagination[pageSize]=25`,
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        },
-      );
-
-      const pageData: Session[] = res.data.data;
-      sessions.push(...pageData);
-
-      hasMore =
-        res.data.meta.pagination.page < res.data.meta.pagination.pageCount;
-      page++;
-      console.log(`Fetched ${sessions.length} sessions so far...`);
-    } while (hasMore);
-
-    return sessions;
-  } catch (err) {
-    console.error("Error fetching sessions from Strapi:", err);
-    return [];
-  }
+  return agendaSnapshot as unknown as Session[];
 };

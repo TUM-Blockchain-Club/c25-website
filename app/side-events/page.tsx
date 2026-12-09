@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { Events } from "@/components/event/Events";
 import { Text } from "@/components/text";
-import { fetchSideEvents, SideEvent } from "@/components/service/contentStrapi";
+import { fetchSideEvents, SideEvent } from "@/components/service/content";
 
 export default async function SideEvents() {
   const sideEvents: SideEvent[] = await fetchSideEvents();

@@ -13,7 +13,7 @@ import {
   Stages,
   Tracks,
   Speaker,
-} from "@/components/service/contentStrapi_static";
+} from "@/components/service/contentStatic";
 import Link from "next/link";
 import { DownloadIcon } from "lucide-react";
 
@@ -271,7 +271,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
       <div id="sessions" className="flex w-full flex-col gap-y-4">
         <div className="flex w-full flex-col items-center md:items-start">
           {filteredSessions?.map((item, index) => {
-            // --- Warnings if Strapi data is missing ---
+            // --- Warnings if session data is missing ---
             if (!item.title) {
               console.warn(
                 `⚠️ Session at index ${index} is missing a title`,
