@@ -6,7 +6,9 @@
 - `components/` contains shared UI components.
 - `sections/` contains larger homepage and page sections.
 - `constants/` contains static content data such as FAQ entries, side events, workshops, and sponsors.
-- `public/` contains static assets served by Next.js.
+- `content/cms/` contains the committed static JSON snapshots of the frozen 2025 conference CMS data (speakers, agenda, side events, workshops); see `docs/cms-snapshot.md`.
+- `public/` contains static assets served by Next.js, including snapshot images under `public/speakers2/`, `public/side-events25/`, and `public/workshops25/`.
+- `scripts/snapshot-cms.mjs` is a manual-only script to regenerate `content/cms/` and snapshot images from the read-only Supabase CMS archive.
 - `docs/` contains agent-facing notes about changes and operational context.
 
 ## Tooling
