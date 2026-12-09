@@ -38,8 +38,10 @@ next-env.d.ts
 *storybook.log
 /.env
 
-public/speakers2
 .env
-
-public/speakers2
-.env
+!public/speakers2/
+!public/speakers2/**
+!public/side-events25/
+!public/side-events25/**
+!public/workshops25/
+!public/workshops25/**
