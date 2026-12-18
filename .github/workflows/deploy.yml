@@ -30,7 +30,7 @@ jobs:
           node-version: 22
       - name: Install Vercel CLI
         shell: bash
-        run: pnpm add --global vercel@59.16.0
+        run: npm install --global vercel@59.16.0
       - name: Install Dependencies
         shell: bash
         run: pnpm install --frozen-lockfile --ignore-scripts
