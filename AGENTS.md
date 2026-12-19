@@ -24,4 +24,4 @@
 - Prefer existing components and section patterns before introducing new abstractions.
 - Use `next/script` for third-party scripts in App Router layouts.
 - Document meaningful changes in Markdown under `docs/`.
-- Keep production deployments triggered by pushes to `main` or `workflow_dispatch` only; `repository_dispatch` can feed Vercel deployment events back into deployment loops.
+- Deployments run through Vercel's Git integration (the `c25-website` Vercel project is linked to this repository): pushes to `main` deploy production and other branches get previews. Do not add GitHub Actions workflows that deploy with a personal `VERCEL_TOKEN`, and never trigger deployments from `repository_dispatch`, which can feed Vercel deployment events back into deployment loops.
