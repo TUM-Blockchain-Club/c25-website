@@ -1,11 +1,37 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, ReactNode, useEffect, useRef, useState } from "react";
 
 const Spline = dynamic(() => import("@splinetool/react-spline"), {
   ssr: false,
 });
+
+// react-spline throws while rendering when the scene cannot be loaded. The scene
+// is only decoration, so show the still image instead of replacing the page.
+class SceneBoundary extends Component<{
+  children: ReactNode;
+  fallback: ReactNode;
+}> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+const planetImage = (
+  <img
+    src="/planet.jpg"
+    alt="World Map"
+    className="absolute opacity-50 object-cover w-screen h-screen"
+    style={{ objectPosition: "center" }}
+  />
+);
 
 const Sparkle = () => {
   const splineWrapperRef = useRef<HTMLDivElement>(null);
@@ -49,17 +75,14 @@ const Sparkle = () => {
         }}
       >
         {shouldRenderSpline ? (
-          <Spline
-            scene="https://prod.spline.design/X8yMwV2twUVUqdvk/scene.splinecode"
-            className="absolute opacity-50 w-screen h-screen"
-          />
+          <SceneBoundary fallback={planetImage}>
+            <Spline
+              scene="https://prod.spline.design/X8yMwV2twUVUqdvk/scene.splinecode"
+              className="absolute opacity-50 w-screen h-screen"
+            />
+          </SceneBoundary>
         ) : (
-          <img
-            src="/planet.jpg"
-            alt="World Map"
-            className="absolute opacity-50 object-cover w-screen h-screen"
-            style={{ objectPosition: "center" }}
-          />
+          planetImage
         )}
       </div>
     </div>
