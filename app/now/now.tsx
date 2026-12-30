@@ -178,7 +178,7 @@ const Now: React.FC<NowProps> = ({ sessions, speakers, simulatedDate }) => {
           </div>
 
           {/* Sessions Grid */}
-          <div className="flex flex-col pt-24 flex-grow">
+          <div className="flex flex-col pt-24 grow">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 flex-wrap gap-8">
               {Stages.map((stage, key) => {
                 const sessionsInThisStage = sessions.filter((session) => {
@@ -236,7 +236,7 @@ const Now: React.FC<NowProps> = ({ sessions, speakers, simulatedDate }) => {
                                     />
                                   )}
                                   <div className="flex flex-col max-w-48">
-                                    <Text className="break-words hyphens-auto">
+                                    <Text className="wrap-break-word hyphens-auto">
                                       {speaker.name}
                                     </Text>
                                     {speaker.position && (
@@ -295,7 +295,7 @@ const Now: React.FC<NowProps> = ({ sessions, speakers, simulatedDate }) => {
                                   />
                                 )}
                                 <div className="flex flex-col max-w-48">
-                                  <Text className="break-words hyphens-auto">
+                                  <Text className="wrap-break-word hyphens-auto">
                                     {speaker.name}
                                   </Text>
                                   {speaker.position && (

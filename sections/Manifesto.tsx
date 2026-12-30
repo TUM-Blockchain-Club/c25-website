@@ -12,7 +12,7 @@ const Manifesto = () => {
         <div className="w-full flex justify-center">
           <Text
             as={"p"}
-            className="text-center lg:text-left md:text-left max-w-[80%] sm:max-w-[42rem]"
+            className="text-center lg:text-left md:text-left max-w-[80%] sm:max-w-2xl"
           >
             The 3rd iteration of the TUM Blockchain Conference unites
             <b> visionaries and thought leaders</b> in a non-profit setting to

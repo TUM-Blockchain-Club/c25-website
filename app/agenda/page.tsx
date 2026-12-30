@@ -17,7 +17,7 @@ const AgendaPage = async () => {
       <main className={"w-full h-full max-w-7xl pt-[25px] lg:pt-0 pb-40"}>
         <Container>
           <div className={"mt-[100px] md:mt-[20vh] z-10"}>
-            <div className="flex items-center overflow-hidden h-30">
+            <div className="flex items-center overflow-hidden">
               <Text
                 textType={"sub_hero"}
                 className="text-gradient text-left text-top h-40"

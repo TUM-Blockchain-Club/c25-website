@@ -52,7 +52,7 @@ function PartnerGrid({
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus:outline-none focus:ring-2 focus:ring-white/40 rounded-xl"
+            className="focus:outline-hidden focus:ring-2 focus:ring-white/40 rounded-xl"
           >
             {content}
           </a>

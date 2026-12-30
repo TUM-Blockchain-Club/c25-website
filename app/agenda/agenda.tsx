@@ -124,7 +124,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
             value={titleFilter}
             onChange={(e) => setTitleFilter(e.target.value)}
             placeholder="Titles, speakers, descriptions…"
-            className="w-full rounded-lg text-white border py-2 px-3 bg-black placeholder-gray-500"
+            className="w-full rounded-lg text-white border py-2 px-3 bg-black placeholder:text-gray-500"
           />
         </div>
         <div className="flex flex-col gap-3 h-fit">
@@ -148,7 +148,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
                 >
                   <Text
                     textType={"small"}
-                    className="!text-inherit text-center"
+                    className="text-inherit! text-center"
                     as="p"
                   >
                     {date.toLocaleDateString("en-DE", {
@@ -307,7 +307,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
                         )}
                         className={classNames(
                           "h-px my-16 bg-gradient-tbc w-full text-center overflow-visible",
-                          "after:bg-black after:px-4 after:relative after:-top-[0.75em]",
+                          "after:bg-black after:px-4 after:relative after:top-[-0.75em]",
                           "after:content-[attr(attr-text)]",
                         )}
                       />

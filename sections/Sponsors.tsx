@@ -13,7 +13,7 @@ const platinumSponsors: SponsorData[] = [
     alt: "Bitvavo",
     link: "https://bitvavo.com/",
     imageSrc: "/sponsors/bitvavo_logo.png",
-    className: "!p-0",
+    className: "p-0!",
   },
 ];
 
@@ -40,7 +40,7 @@ const silverSponsors: SponsorData[] = [
     alt: "XRP Ledger",
     link: "https://www.xrpl-commons.org/",
     imageSrc: "/sponsors/xrpl.png",
-    className: "!p-2",
+    className: "p-2!",
   },
   {
     alt: "IOTA",
@@ -59,7 +59,7 @@ const bronzeSponsors: SponsorData[] = [
     alt: "neodyme",
     link: "https://neodyme.io/",
     imageSrc: "/sponsors/neodyme_logo.png",
-    className: "!p-4 md:!p-9",
+    className: "p-4! md:p-9!",
   },
   {
     alt: "Staking Facilities",
@@ -100,7 +100,7 @@ const bronzeSponsors: SponsorData[] = [
     alt: "Giessecke Devrient",
     link: "https://www.giessecke-devrient.com",
     imageSrc: "/sponsors/giessecke_devrient_logo.png",
-    className: "!p-8",
+    className: "p-8!",
   },
   {
     alt: "Gnosis",
