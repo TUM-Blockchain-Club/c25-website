@@ -9,7 +9,6 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
 
 const Sparkle = () => {
   const splineWrapperRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const [shouldRenderSpline, setShouldRenderSpline] = useState(false);
 
   useEffect(() => {
@@ -17,7 +16,6 @@ const Sparkle = () => {
 
     const isMob =
       /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
-    setIsMobile(isMob);
 
     if (!isMob) {
       const observer = new IntersectionObserver(
@@ -50,7 +48,7 @@ const Sparkle = () => {
           scale: 1.3,
         }}
       >
-        {!isMobile && shouldRenderSpline ? (
+        {shouldRenderSpline ? (
           <Spline
             scene="https://prod.spline.design/X8yMwV2twUVUqdvk/scene.splinecode"
             className="absolute opacity-50 w-screen h-screen"

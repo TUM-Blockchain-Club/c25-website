@@ -64,28 +64,14 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
 
       const q = titleFilter.trim().toLowerCase();
 
-      const speakerTextParts: string[] = [];
-      const rawSpeakers = (item as any).speakers;
-      if (rawSpeakers && typeof rawSpeakers === "object") {
-        speakerTextParts.push(
-          ...Object.keys(rawSpeakers).map((x) => String(x)),
-          ...Object.values(rawSpeakers).map((x) => String(x)),
-        );
-      }
-
+      const speakers = item.speakers ?? {};
       const searchableChunks = [
         item.title,
-        (item as any).subtitle,
-        (item as any).description,
-        (item as any).abstract,
-        (item as any).summary,
+        item.description,
         item.track,
         item.room,
-        ...(Array.isArray((item as any).tags) ? (item as any).tags : []),
-        ...(Array.isArray((item as any).keywords)
-          ? (item as any).keywords
-          : []),
-        ...speakerTextParts,
+        ...Object.keys(speakers),
+        ...Object.values(speakers),
       ]
         .filter(Boolean)
         .map((x) => String(x).toLowerCase());
