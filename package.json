@@ -26,7 +26,6 @@
     "axios": "^1.23.0",
     "class-variance-authority": "^0.7.1",
     "classnames": "^2.5.1",
-    "fs": "0.0.1-security",
     "jsqr": "^1.4.0",
     "lucide-react": "^0.477.0",
     "next": "16.5.3",
@@ -62,5 +61,5 @@
     "*.js": "eslint --cache --fix",
     "*.{js,css,md,ts,tsx}": "prettier --write"
   },
-  "packageManager": "pnpm@11.3.0"
+  "packageManager": "pnpm@11.28.9"
 }
