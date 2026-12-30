@@ -23,12 +23,12 @@ export const Footer = React.forwardRef<FooterElement, FooterProps>(
         id={"footer"}
         className={classNames(
           className,
-          "relative flex z-10 justify-center items-center justify-items-center bg-gradient-to-b from-black from-10% to-[rgba(0,0,0,0.66)] to-80%",
+          "relative flex z-10 justify-center items-center justify-items-center bg-linear-to-b from-black from-10% to-[rgba(0,0,0,0.66)] to-80%",
         )}
         ref={ref}
       >
         {/* Background Image */}
-        <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-black from-10% to-[rgba(0,0,0,0.66)] to-80%">
+        <div className="absolute inset-0 w-full h-full bg-linear-to-b from-black from-10% to-[rgba(0,0,0,0.66)] to-80%">
           <Image
             src={lineBg}
             alt="Background Pattern"

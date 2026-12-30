@@ -64,28 +64,14 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
 
       const q = titleFilter.trim().toLowerCase();
 
-      const speakerTextParts: string[] = [];
-      const rawSpeakers = (item as any).speakers;
-      if (rawSpeakers && typeof rawSpeakers === "object") {
-        speakerTextParts.push(
-          ...Object.keys(rawSpeakers).map((x) => String(x)),
-          ...Object.values(rawSpeakers).map((x) => String(x)),
-        );
-      }
-
+      const speakers = item.speakers ?? {};
       const searchableChunks = [
         item.title,
-        (item as any).subtitle,
-        (item as any).description,
-        (item as any).abstract,
-        (item as any).summary,
+        item.description,
         item.track,
         item.room,
-        ...(Array.isArray((item as any).tags) ? (item as any).tags : []),
-        ...(Array.isArray((item as any).keywords)
-          ? (item as any).keywords
-          : []),
-        ...speakerTextParts,
+        ...Object.keys(speakers),
+        ...Object.values(speakers),
       ]
         .filter(Boolean)
         .map((x) => String(x).toLowerCase());
@@ -138,7 +124,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
             value={titleFilter}
             onChange={(e) => setTitleFilter(e.target.value)}
             placeholder="Titles, speakers, descriptions…"
-            className="w-full rounded-lg text-white border py-2 px-3 bg-black placeholder-gray-500"
+            className="w-full rounded-lg text-white border py-2 px-3 bg-black placeholder:text-gray-500"
           />
         </div>
         <div className="flex flex-col gap-3 h-fit">
@@ -162,7 +148,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
                 >
                   <Text
                     textType={"small"}
-                    className="!text-inherit text-center"
+                    className="text-inherit! text-center"
                     as="p"
                   >
                     {date.toLocaleDateString("en-DE", {
@@ -321,7 +307,7 @@ export const Agenda: React.FC<AgendaProps> = ({ sessions, speakers }) => {
                         )}
                         className={classNames(
                           "h-px my-16 bg-gradient-tbc w-full text-center overflow-visible",
-                          "after:bg-black after:px-4 after:relative after:-top-[0.75em]",
+                          "after:bg-black after:px-4 after:relative after:top-[-0.75em]",
                           "after:content-[attr(attr-text)]",
                         )}
                       />

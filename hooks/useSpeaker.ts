@@ -1,7 +1,19 @@
 import Speaker from "@/model/speaker";
 
+interface ContentfulAsset {
+  sys: { id: string };
+  fields: { file: { url: string } };
+}
+
+interface ContentfulSpeaker {
+  sys: { id: string };
+  fields?: Partial<Omit<Speaker, "profilePhoto">> & {
+    profilePhoto?: { sys: { id: string } };
+  };
+}
+
 export const findAssetURL = (
-  assetsArray: any[],
+  assetsArray: ContentfulAsset[],
   assetId: string,
 ): string | undefined => {
   if (!assetsArray || !assetId) {
@@ -95,7 +107,7 @@ export const useSpeaker = async (count?: number): Promise<Speaker[]> => {
         }
 
         const newSpeakers = items
-          .map((item: any): Speaker | null => {
+          .map((item: ContentfulSpeaker): Speaker | null => {
             try {
               if (!item.fields) {
                 console.warn(
@@ -134,7 +146,7 @@ export const useSpeaker = async (count?: number): Promise<Speaker[]> => {
                 description: description || "",
                 profilePhoto: photoUrl,
                 url: url || "",
-                urlType: urlType || "",
+                urlType,
                 priority: priority || 999,
               };
             } catch (err) {

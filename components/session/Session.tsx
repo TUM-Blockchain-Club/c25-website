@@ -81,7 +81,7 @@ export const Session = React.forwardRef<SessionElement, SessionProps>(
         {...divProps}
         className={classNames(
           className,
-          "border w-full flex p-4 flex-col gap-4 bg-gradient-to-b bg-opacity-60 from-black from-0% via-black via-30% ",
+          "border w-full flex p-4 flex-col gap-4 bg-linear-to-b/srgb from-black from-0% via-black via-30% ",
           {
             "to-[#06b6d4]/40 to-100%": session.track === "Application", // Cyan
             "to-[#1e3a8a]/40 to-100%": session.track === "Ecosystem", // Blue
@@ -97,7 +97,7 @@ export const Session = React.forwardRef<SessionElement, SessionProps>(
         <div className="flex w-full flex-col gap-2">
           <div className="flex flex-col md:flex-row justify-between w-full gap-1">
             <div
-              className={classNames("flex-grow w-full", {
+              className={classNames("grow w-full", {
                 "md:max-w-[450px]": !session.isSpecialSession,
                 "md:max-w-[400px]": session.isSpecialSession,
               })}
@@ -293,7 +293,7 @@ export const Session = React.forwardRef<SessionElement, SessionProps>(
                       </Link>
                     )}
                     <div className="flex flex-col max-w-[200px]">
-                      <Text className="font-medium leading-tight">
+                      <Text className="font-medium leading-tight lg:leading-normal">
                         {details?.name || name}
                       </Text>
                       {details?.position && (

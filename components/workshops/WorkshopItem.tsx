@@ -97,12 +97,12 @@ export const WorkshopItem = React.forwardRef<WorkshopElement, WorkshopProps>(
         ref={ref}
         className={classNames(
           className,
-          "flex h-full flex-col border-[1px] border-white p-6 mt-0",
+          "flex h-full flex-col border border-white p-6 mt-0",
           "transition-transform duration-500 ease-in-out hover:scale-[102%]",
         )}
         {...restProps}
       >
-        <div className="relative w-full overflow-hidden rounded-[4px] aspect-[16/9] sm:aspect-[3/1]">
+        <div className="relative w-full overflow-hidden rounded-[4px] aspect-video sm:aspect-3/1">
           <Image
             src={backgroundImg || "/workshops/default-workshop.png"}
             alt={`${title} — workshop banner`}

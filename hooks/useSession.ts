@@ -9,8 +9,8 @@ export const useSession = async (): Promise<Session[]> => {
   //   `https://cdn.contentful.com/spaces/${spaceId}/environments/${environment}/entries`,
   // );
 
-  let sessions: Session[] = [];
-  let skipCounter = 0;
+  const sessions: Session[] = [];
+  const skipCounter = 0;
 
   // Short circuit for now
   return [];

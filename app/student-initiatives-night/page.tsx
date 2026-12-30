@@ -33,7 +33,7 @@ export default function PaperSubmission() {
           </Text>
         </div>
         <div className="mt-6">
-          <Text as="p" textType={"paragraph"}>
+          <Text as="div" textType={"paragraph"}>
             <ul style={{ listStyleType: "circle" }} className="pl-5 space-y-2">
               <li>
                 15:30 - 16:15: Board Workshop
